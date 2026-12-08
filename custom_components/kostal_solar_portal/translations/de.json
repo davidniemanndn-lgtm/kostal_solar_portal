@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KOSTAL Solar Portal",
+        "description": "Melde dich mit E-Mail-Adresse und Passwort deines KOSTAL-Solar-Terminal-Kontos an. Die Daten kommen aus kostal-solar-portal.com (10-Minuten-Mittelwerte).",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Das Passwort für {email} wird nicht mehr akzeptiert. Bitte gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-Mail-Adresse oder Passwort ist falsch.",
+      "cannot_connect": "Keine Verbindung zum KOSTAL Solar Portal. Details stehen im Protokoll.",
+      "no_plants": "In diesem Konto wurde keine Anlage gefunden.",
+      "unknown": "Unerwarteter Fehler. Details stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "last_data": {
+        "name": "Letzte Daten"
+      },
+      "yield_month": {
+        "name": "Ertrag diesen Monat"
+      },
+      "yield_year": {
+        "name": "Ertrag dieses Jahr"
+      },
+      "today_total_yield": {
+        "name": "Ertrag heute"
+      },
+      "today_feed_in_yield": {
+        "name": "Einspeisung heute"
+      },
+      "today_self_consumption_yield": {
+        "name": "PV-Eigenverbrauch heute"
+      },
+      "today_total_consumption_yield": {
+        "name": "Hausverbrauch heute"
+      },
+      "today_grid_consumption_yield": {
+        "name": "Netzbezug heute"
+      },
+      "today_battery_consumption_yield": {
+        "name": "Hausverbrauch aus Batterie heute"
+      },
+      "today_pv_consumption_yield": {
+        "name": "Hausverbrauch aus PV heute"
+      },
+      "power_battery_charge_power": {
+        "name": "Batterie-Ladeleistung aktuell"
+      },
+      "power_battery_consumption_power": {
+        "name": "Batterie-Entladeleistung aktuell"
+      },
+      "power_grid_consumption_power": {
+        "name": "Netzbezug aktuell"
+      },
+      "power_grid_feed_in_power": {
+        "name": "Einspeisung aktuell"
+      },
+      "power_feed_in_power": {
+        "name": "Einspeisung aktuell"
+      },
+      "power_pv_consumption_power": {
+        "name": "PV-Direktverbrauch aktuell"
+      },
+      "power_home_consumption_power": {
+        "name": "Hausverbrauch aktuell"
+      },
+      "power_total_consumption_power": {
+        "name": "Hausverbrauch aktuell"
+      },
+      "power_self_consumption_power": {
+        "name": "Eigenverbrauch aktuell"
+      },
+      "power_pv_power": {
+        "name": "PV-Leistung aktuell"
+      },
+      "power_generation_power": {
+        "name": "PV-Leistung aktuell"
+      },
+      "power_total_power": {
+        "name": "Gesamtleistung aktuell"
+      },
+      "power_grid_feedin_power": {
+        "name": "Einspeisung aktuell"
+      },
+      "power_ev_total_consumption_power": {
+        "name": "Wallbox-Leistung aktuell"
+      },
+      "power_power_reduction_percentage": {
+        "name": "Leistungsbegrenzung"
+      },
+      "power_pv_generation": {
+        "name": "PV-Leistung aktuell"
+      },
+      "battery_soc": {
+        "name": "Batterie-Ladestand"
+      },
+      "last_contact": {
+        "name": "Letzter Kontakt"
+      },
+      "cost_today": {
+        "name": "Stromkosten heute"
+      },
+      "cost_month": {
+        "name": "Stromkosten Monat"
+      },
+      "cost_year": {
+        "name": "Stromkosten Jahr"
+      },
+      "today_battery_charge_yield": {
+        "name": "Batterie-Ladung heute"
+      },
+      "cost_billing": {
+        "name": "Stromkosten Abrechnungszeitraum (ab {start})"
+      },
+      "cost_yesterday": {
+        "name": "Stromkosten gestern"
+      },
+      "cost_last_month": {
+        "name": "Stromkosten letzter Monat"
+      },
+      "cost_last_year": {
+        "name": "Stromkosten letztes Jahr"
+      },
+      "cost_yesterday_prev_year": {
+        "name": "Stromkosten gestern (Vorjahr)"
+      },
+      "cost_last_month_prev_year": {
+        "name": "Stromkosten letzter Monat (Vorjahr)"
+      }
+    },
+    "binary_sensor": {
+      "data_problem": {
+        "name": "Datenproblem"
+      }
+    }
+  },
+  "issues": {
+    "no_data": {
+      "title": "KOSTAL Solar Portal liefert keine Daten",
+      "description": "Für {title} kommen seit {since} keine aktuellen Daten mehr. Entweder ist das KOSTAL Solar Portal bzw. die Microsoft-Anmeldung nicht erreichbar, oder der Wechselrichter meldet sich nicht mehr beim Portal. Details stehen im Sensor „Datenproblem“ und im Protokoll. Diese Meldung verschwindet von selbst, sobald wieder Daten kommen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Preise",
+        "description": "Preise für die Kostensensoren in Cent pro kWh (z. B. 30 für 0,30 €). Strom aus PV/Akku nur eintragen, wenn du dafür bezahlst (z. B. Mieterstrom).",
+        "data": {
+          "price_grid": "Strom aus dem Netz",
+          "price_own": "Strom aus PV / Akku",
+          "price_feed_in": "Einspeisevergütung",
+          "billing_start": "Beginn des Abrechnungszeitraums"
+        }
+      }
+    }
+  }
+}

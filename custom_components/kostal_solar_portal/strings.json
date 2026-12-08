@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KOSTAL Solar Portal",
+        "description": "Sign in with the e-mail address and password of your KOSTAL Solar Terminal account. The data comes from kostal-solar-portal.com (10-minute averages).",
+        "data": {
+          "email": "E-mail address",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The password for {email} is no longer accepted. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail address or password is wrong.",
+      "cannot_connect": "Could not connect to the KOSTAL Solar Portal. Details are in the log.",
+      "no_plants": "No plant was found in this account.",
+      "unknown": "Unexpected error. Details are in the log."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Signed in again successfully."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "last_data": {
+        "name": "Last data"
+      },
+      "yield_month": {
+        "name": "Yield this month"
+      },
+      "yield_year": {
+        "name": "Yield this year"
+      },
+      "today_total_yield": {
+        "name": "Yield today"
+      },
+      "today_feed_in_yield": {
+        "name": "Grid feed-in today"
+      },
+      "today_self_consumption_yield": {
+        "name": "Self-consumed PV today"
+      },
+      "today_total_consumption_yield": {
+        "name": "Home consumption today"
+      },
+      "today_grid_consumption_yield": {
+        "name": "Consumption from grid today"
+      },
+      "today_battery_consumption_yield": {
+        "name": "Consumption from battery today"
+      },
+      "today_pv_consumption_yield": {
+        "name": "Consumption from PV today"
+      },
+      "power_battery_charge_power": {
+        "name": "Battery charging power"
+      },
+      "power_battery_consumption_power": {
+        "name": "Battery discharging power"
+      },
+      "power_grid_consumption_power": {
+        "name": "Grid consumption power"
+      },
+      "power_grid_feed_in_power": {
+        "name": "Grid feed-in power"
+      },
+      "power_feed_in_power": {
+        "name": "Grid feed-in power"
+      },
+      "power_pv_consumption_power": {
+        "name": "Direct PV consumption power"
+      },
+      "power_home_consumption_power": {
+        "name": "Home consumption power"
+      },
+      "power_total_consumption_power": {
+        "name": "Home consumption power"
+      },
+      "power_self_consumption_power": {
+        "name": "Self-consumption power"
+      },
+      "power_pv_power": {
+        "name": "PV power"
+      },
+      "power_generation_power": {
+        "name": "PV power"
+      },
+      "power_total_power": {
+        "name": "Total power"
+      },
+      "power_grid_feedin_power": {
+        "name": "Grid feed-in power"
+      },
+      "power_ev_total_consumption_power": {
+        "name": "EV charging power"
+      },
+      "power_power_reduction_percentage": {
+        "name": "Power limitation"
+      },
+      "power_pv_generation": {
+        "name": "PV power"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "last_contact": {
+        "name": "Last contact"
+      },
+      "cost_today": {
+        "name": "Electricity cost today"
+      },
+      "cost_month": {
+        "name": "Electricity cost this month"
+      },
+      "cost_year": {
+        "name": "Electricity cost this year"
+      },
+      "today_battery_charge_yield": {
+        "name": "Battery charge today"
+      },
+      "cost_billing": {
+        "name": "Electricity cost billing period (since {start})"
+      },
+      "cost_yesterday": {
+        "name": "Electricity cost yesterday"
+      },
+      "cost_last_month": {
+        "name": "Electricity cost last month"
+      },
+      "cost_last_year": {
+        "name": "Electricity cost last year"
+      },
+      "cost_yesterday_prev_year": {
+        "name": "Electricity cost yesterday (previous year)"
+      },
+      "cost_last_month_prev_year": {
+        "name": "Electricity cost last month (previous year)"
+      }
+    },
+    "binary_sensor": {
+      "data_problem": {
+        "name": "Data problem"
+      }
+    }
+  },
+  "issues": {
+    "no_data": {
+      "title": "KOSTAL Solar Portal delivers no data",
+      "description": "There has been no current data for {title} since {since}. Either the KOSTAL Solar Portal or the Microsoft sign-in is not reachable, or the inverter no longer reports to the portal. Details are in the \"Data problem\" sensor and in the log. This message disappears on its own as soon as data arrives again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Prices",
+        "description": "Prices for the cost sensors in cent per kWh (e.g. 30 for 0.30 €). Only enter a PV/battery price if you pay for it (e.g. tenant electricity).",
+        "data": {
+          "price_grid": "Electricity from the grid",
+          "price_own": "Electricity from PV / battery",
+          "price_feed_in": "Feed-in compensation",
+          "billing_start": "Start of the billing period"
+        }
+      }
+    }
+  }
+}
