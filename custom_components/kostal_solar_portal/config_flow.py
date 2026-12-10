@@ -8,11 +8,13 @@ from typing import Any
 
 import voluptuous as vol
 
+from homeassistant.data_entry_flow import section
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     DateSelector,
     NumberSelector,
     NumberSelectorConfig,
@@ -25,15 +27,19 @@ from homeassistant.helpers.selector import (
 from .api import KostalPortalApi, KostalPortalAuthError, KostalPortalError, new_cookie_jar
 from .const import (
     CONF_BILLING_START,
+    CONF_OUTAGE_ISSUE,
+    CONF_OUTAGE_MINUTES,
     CONF_PRICE_FEED_IN,
     CONF_PRICE_GRID,
     CONF_PRICE_OWN,
+    DEFAULT_OUTAGE_MINUTES,
     DEFAULT_PRICE_FEED_IN,
     DEFAULT_PRICE_GRID,
     DEFAULT_PRICE_OWN,
     CONF_PRICE_UNIT,
     DOMAIN,
     PRICE_UNIT_CENT,
+    SECTION_NOTIFICATIONS,
     price_in_cent,
 )
 
@@ -53,13 +59,20 @@ PRICE_SELECTOR = NumberSelector(
                          unit_of_measurement="ct/kWh")
 )
 
+OUTAGE_MINUTES_SELECTOR = NumberSelector(
+    NumberSelectorConfig(min=5, max=1440, step=5, mode=NumberSelectorMode.BOX, unit_of_measurement="min")
+)
+
 
 class KostalOptionsFlow(OptionsFlow):
-    """Prices used for the cost sensors."""
+    """Prices for the cost sensors and the outage notice."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
-            return self.async_create_entry(data={**user_input, CONF_PRICE_UNIT: PRICE_UNIT_CENT})
+            data = dict(user_input)
+            data.update(data.pop(SECTION_NOTIFICATIONS, {}))
+            data[CONF_PRICE_UNIT] = PRICE_UNIT_CENT
+            return self.async_create_entry(data=data)
         opts = dict(self.config_entry.options)
         schema = vol.Schema(
             {
@@ -77,6 +90,20 @@ class KostalOptionsFlow(OptionsFlow):
                     CONF_BILLING_START,
                     description={"suggested_value": opts.get(CONF_BILLING_START)},
                 ): DateSelector(),
+                vol.Required(SECTION_NOTIFICATIONS): section(
+                    vol.Schema(
+                        {
+                            vol.Required(
+                                CONF_OUTAGE_ISSUE, default=bool(opts.get(CONF_OUTAGE_ISSUE, True))
+                            ): BooleanSelector(),
+                            vol.Required(
+                                CONF_OUTAGE_MINUTES,
+                                default=opts.get(CONF_OUTAGE_MINUTES, DEFAULT_OUTAGE_MINUTES),
+                            ): OUTAGE_MINUTES_SELECTOR,
+                        }
+                    ),
+                    {"collapsed": False},
+                ),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

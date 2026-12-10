@@ -157,19 +157,33 @@
   "issues": {
     "no_data": {
       "title": "KOSTAL Solar Portal liefert keine Daten",
-      "description": "Für {title} kommen seit {since} keine aktuellen Daten mehr. Entweder ist das KOSTAL Solar Portal bzw. die Microsoft-Anmeldung nicht erreichbar, oder der Wechselrichter meldet sich nicht mehr beim Portal. Details stehen im Sensor „Datenproblem“ und im Protokoll. Diese Meldung verschwindet von selbst, sobald wieder Daten kommen."
+      "description": "Für {title} kommen seit {since} keine aktuellen Daten mehr. Entweder ist das KOSTAL Solar Portal bzw. die Microsoft-Anmeldung nicht erreichbar, oder der Wechselrichter meldet sich nicht mehr beim Portal. Details stehen im Sensor „Datenproblem“ und im Protokoll. Diese Meldung verschwindet von selbst, sobald wieder Daten kommen. Abschalten oder Wartezeit ändern: Integration → Konfigurieren → Meldungen."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Preise",
+        "title": "Einstellungen",
         "description": "Preise für die Kostensensoren in Cent pro kWh (z. B. 30 für 0,30 €). Strom aus PV/Akku nur eintragen, wenn du dafür bezahlst (z. B. Mieterstrom).",
         "data": {
           "price_grid": "Strom aus dem Netz",
           "price_own": "Strom aus PV / Akku",
           "price_feed_in": "Einspeisevergütung",
           "billing_start": "Beginn des Abrechnungszeitraums"
+        },
+        "sections": {
+          "notifications": {
+            "name": "Meldungen",
+            "description": "Was passiert, wenn keine Daten mehr kommen.",
+            "data": {
+              "outage_issue": "Reparaturmeldung bei Ausfall",
+              "outage_minutes": "Wartezeit bis zur Meldung (Minuten)"
+            },
+            "data_description": {
+              "outage_issue": "Zeigt unter Einstellungen → Reparaturen einen Hinweis, wenn länger als die Wartezeit keine aktuellen Daten kommen. Er verschwindet von selbst.",
+              "outage_minutes": "Das Portal liefert Daten verzögert, mit 120 Minuten gibt es keine Fehlalarme."
+            }
+          }
         }
       }
     }

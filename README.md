@@ -31,8 +31,16 @@ Per plant:
 
 Per inverter: battery state of charge, last contact.
 
-If the data problem lasts longer than two hours, a repair issue is shown in
-Home Assistant.
+## Outage notice
+
+If no current data arrives for longer than the delay, a repair issue appears
+under **Settings → Repairs**. It names the plant and the time since when data
+is missing, and it disappears on its own as soon as data arrives again.
+
+- On by default, also for existing entries.
+- Turn it off or change the delay under **Configure → Notifications**.
+- Default delay: 120 minutes, because the portal delivers data with a delay.
+- For automations, use the **Data problem** binary sensor.
 
 ## Prices and costs
 

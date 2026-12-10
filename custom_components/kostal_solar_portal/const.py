@@ -53,8 +53,11 @@ CONF_BILLING_START: Final = "billing_start"
 
 # Data older than this counts as a problem (binary sensor "data problem").
 STALE_AFTER: Final = timedelta(minutes=30)
-# A repair issue is raised when the problem lasts longer than this.
-ISSUE_AFTER: Final = timedelta(hours=2)
+# Outage notice (repair issue), on by default; see the shared outage standard.
+CONF_OUTAGE_ISSUE: Final = "outage_issue"
+CONF_OUTAGE_MINUTES: Final = "outage_minutes"
+DEFAULT_OUTAGE_MINUTES: Final = 120  # cloud data arrives with a delay
+SECTION_NOTIFICATIONS: Final = "notifications"
 
 USER_AGENT: Final = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

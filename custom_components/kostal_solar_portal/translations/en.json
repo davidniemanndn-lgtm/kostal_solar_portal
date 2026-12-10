@@ -157,19 +157,33 @@
   "issues": {
     "no_data": {
       "title": "KOSTAL Solar Portal delivers no data",
-      "description": "There has been no current data for {title} since {since}. Either the KOSTAL Solar Portal or the Microsoft sign-in is not reachable, or the inverter no longer reports to the portal. Details are in the \"Data problem\" sensor and in the log. This message disappears on its own as soon as data arrives again."
+      "description": "There has been no current data for {title} since {since}. Either the KOSTAL Solar Portal or the Microsoft sign-in is not reachable, or the inverter no longer reports to the portal. Details are in the \"Data problem\" sensor and in the log. This message disappears on its own as soon as data arrives again. To turn it off or change the delay: integration → Configure → Notifications."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Prices",
+        "title": "Settings",
         "description": "Prices for the cost sensors in cent per kWh (e.g. 30 for 0.30 €). Only enter a PV/battery price if you pay for it (e.g. tenant electricity).",
         "data": {
           "price_grid": "Electricity from the grid",
           "price_own": "Electricity from PV / battery",
           "price_feed_in": "Feed-in compensation",
           "billing_start": "Start of the billing period"
+        },
+        "sections": {
+          "notifications": {
+            "name": "Notifications",
+            "description": "What happens when no data arrives.",
+            "data": {
+              "outage_issue": "Repair issue on outage",
+              "outage_minutes": "Delay before the notice (minutes)"
+            },
+            "data_description": {
+              "outage_issue": "Shows a notice under Settings → Repairs when no current data has arrived for longer than the delay. It disappears on its own.",
+              "outage_minutes": "The portal delivers data with a delay, so 120 minutes avoids false alarms."
+            }
+          }
         }
       }
     }
