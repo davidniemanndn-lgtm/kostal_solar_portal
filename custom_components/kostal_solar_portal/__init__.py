@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
@@ -10,8 +12,16 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 
 from .api import KostalPortalApi, new_cookie_jar
-from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, ISSUE_AFTER
+from .const import (
+    CONF_OUTAGE_ISSUE,
+    CONF_OUTAGE_MINUTES,
+    DEFAULT_OUTAGE_MINUTES,
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+)
 from .coordinator import KostalConfigEntry, KostalCoordinator
+
+README_URL = "https://github.com/davidniemanndn-lgtm/kostal_solar_portal#outage-notice"
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 
@@ -26,16 +36,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: KostalConfigEntry) -> bo
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
-    issue_id = f"no_data_{entry.entry_id}"
+    issue_id = f"outage_{entry.entry_id}"
+    # Former id of the same notice (before the shared outage standard)
+    ir.async_delete_issue(hass, DOMAIN, f"no_data_{entry.entry_id}")
+    enabled = bool(entry.options.get(CONF_OUTAGE_ISSUE, True))
+    try:
+        minutes = max(1.0, float(entry.options.get(CONF_OUTAGE_MINUTES, DEFAULT_OUTAGE_MINUTES)))
+    except (TypeError, ValueError):
+        minutes = float(DEFAULT_OUTAGE_MINUTES)
+    issue_after = timedelta(minutes=minutes)
 
     @callback
     def _check_issue(*_: object) -> None:
-        """Raise a repair issue when data is missing for longer than ISSUE_AFTER."""
-        since = coordinator.problem_since(ISSUE_AFTER)
-        if since is None:
+        """Raise a repair issue when data is missing for longer than the configured delay."""
+        since = coordinator.problem_since(issue_after)
+        if not enabled or since is None:
             ir.async_delete_issue(hass, DOMAIN, issue_id)
             return
-        if dt_util.utcnow() - since < ISSUE_AFTER and coordinator.failing_since is not None:
+        if dt_util.utcnow() - since < issue_after and coordinator.failing_since is not None:
             return  # failing, but not long enough yet
         ir.async_create_issue(
             hass,
@@ -43,7 +61,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: KostalConfigEntry) -> bo
             issue_id,
             is_fixable=False,
             is_persistent=False,
-            severity=ir.IssueSeverity.WARNING,
+            severity=ir.IssueSeverity.ERROR,
+            learn_more_url=README_URL,
             translation_key="no_data",
             translation_placeholders={
                 "title": entry.title,
@@ -68,4 +87,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: KostalConfigEntry) -> b
 
 async def async_remove_entry(hass: HomeAssistant, entry: KostalConfigEntry) -> None:
     """Clean up the repair issue when the entry is removed."""
+    ir.async_delete_issue(hass, DOMAIN, f"outage_{entry.entry_id}")
     ir.async_delete_issue(hass, DOMAIN, f"no_data_{entry.entry_id}")
