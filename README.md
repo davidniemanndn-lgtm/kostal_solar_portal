@@ -52,10 +52,11 @@ dashboard, not for fast control loops (e.g. PV surplus charging).
 
 ## Installation
 
-### Marketplace / HACS (custom repository)
+### HACS
 
-1. Add this repository as a custom repository (type: Integration).
-2. Install **KOSTAL Solar Portal (unofficial)** and restart Home Assistant.
+Search for **KOSTAL Solar Portal** in HACS and install it. Until the integration is listed in the HACS default store, add this repository as a custom repository first (HACS → ⋮ → Custom repositories, type *Integration*).
+
+Install **KOSTAL Solar Portal (unofficial)** and restart Home Assistant.
 
 ### Manual
 
@@ -81,9 +82,9 @@ signs in again automatically when that happens.
 
 ## Icon
 
-The repository contains no logo: the KOSTAL logo is a trademark of KOSTAL Solar
-Electric GmbH. Home Assistant shows its default icon. You can add your own icon locally
-as `custom_components/kostal_solar_portal/brand/icon.png` (256×256 px) and
+The integration ships its own neutral icon (sun above a solar panel). The KOSTAL logo is a
+trademark of KOSTAL Solar Electric GmbH and is not included. You can replace the icon locally
+with your own as `custom_components/kostal_solar_portal/brand/icon.png` (256×256 px) and
 `icon@2x.png` (512×512 px).
 
 ## Versioning

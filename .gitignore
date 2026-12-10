@@ -1,6 +1,3 @@
 __pycache__/
 *.pyc
 .DS_Store
-# manufacturer logos are trademarks and stay local
-custom_components/*/brand/
-*.png
