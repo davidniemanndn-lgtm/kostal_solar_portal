@@ -119,8 +119,8 @@ class KostalSolarPortalConfigFlow(ConfigFlow, domain=DOMAIN):
     def async_get_options_flow(config_entry: ConfigEntry) -> KostalOptionsFlow:
         return KostalOptionsFlow()
 
-    async def _validate(self, email: str, password: str) -> tuple[str | None, int]:
-        """Try to sign in. Returns (error key, number of plants)."""
+    async def _validate(self, email: str, password: str) -> tuple[str | None, list[dict[str, Any]]]:
+        """Try to sign in. Returns (error key, plants)."""
         # HA closes this session on shutdown; it must not be closed here.
         session = async_create_clientsession(self.hass, cookie_jar=new_cookie_jar())
         api = KostalPortalApi(session, email, password)
@@ -128,16 +128,16 @@ class KostalSolarPortalConfigFlow(ConfigFlow, domain=DOMAIN):
             await api.async_login()
             plants = await api.async_get_plants()
         except KostalPortalAuthError:
-            return "invalid_auth", 0
+            return "invalid_auth", []
         except KostalPortalError as err:
             _LOGGER.warning("Could not connect to KOSTAL Solar Portal: %s", err)
-            return "cannot_connect", 0
+            return "cannot_connect", []
         except Exception:  # noqa: BLE001
             _LOGGER.exception("Unexpected error during sign-in")
-            return "unknown", 0
+            return "unknown", []
         if not plants:
-            return "no_plants", 0
-        return None, len(plants)
+            return "no_plants", []
+        return None, plants
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
@@ -145,10 +145,13 @@ class KostalSolarPortalConfigFlow(ConfigFlow, domain=DOMAIN):
             email = user_input[CONF_EMAIL].strip()
             await self.async_set_unique_id(email.lower())
             self._abort_if_unique_id_configured()
-            error, _ = await self._validate(email, user_input[CONF_PASSWORD])
+            error, plants = await self._validate(email, user_input[CONF_PASSWORD])
             if error is None:
+                # Plant name instead of the e-mail address: titles show up in
+                # the UI, notices and logs.
+                name = next((p["name"] for p in plants if p.get("name")), None)
                 return self.async_create_entry(
-                    title=f"KOSTAL Solar Portal ({email})",
+                    title=f"KOSTAL Solar Portal ({name})" if name else "KOSTAL Solar Portal",
                     data={CONF_EMAIL: email, CONF_PASSWORD: user_input[CONF_PASSWORD]},
                 )
             errors["base"] = error

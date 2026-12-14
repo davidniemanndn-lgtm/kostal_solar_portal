@@ -5,9 +5,8 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, tzinfo
 from typing import Any
-from zoneinfo import ZoneInfo
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -99,7 +98,7 @@ def billing_period_start(configured: str | None, today: date) -> date:
     return start
 
 
-def _parse_ts(value: str | None, tz: ZoneInfo) -> datetime | None:
+def _parse_ts(value: str | None, tz: tzinfo) -> datetime | None:
     if not value:
         return None
     parsed = dt_util.parse_datetime(value)
@@ -264,7 +263,9 @@ class KostalCoordinator(DataUpdateCoordinator[dict[int, PlantData]]):
         return result
 
     async def _fetch_plant(self, plant_id: int, info: dict[str, Any]) -> PlantData:
-        tz = ZoneInfo(info.get("timezone") or str(dt_util.get_default_time_zone()))
+        # Zeitzonen-Datenbank kann Dateien lesen: nicht im Event-Loop laden
+        name = info.get("timezone")
+        tz = (await dt_util.async_get_time_zone(name) if name else None) or dt_util.get_default_time_zone()
         today = datetime.now(tz).date()
         api = self.api
         data = PlantData(info=info)

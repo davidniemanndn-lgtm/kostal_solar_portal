@@ -115,6 +115,16 @@ class KostalPortalApi:
         except (ValueError, KeyError) as err:
             raise KostalPortalError(f"Unexpected B2C SETTINGS format: {err}") from err
 
+        # The tenant is appended to the host name and the password is posted
+        # there: it must be a plain path, or it could point to another host.
+        if (
+            not isinstance(tenant, str)
+            or not tenant.startswith("/")
+            or "@" in tenant
+            or "//" in tenant
+        ):
+            raise KostalPortalError("Unexpected tenant path in B2C SETTINGS")
+
         base = f"{B2C_HOST}{tenant}"
         query = urlencode({"tx": trans_id, "p": policy})
         post_headers = {
@@ -130,7 +140,11 @@ class KostalPortalApi:
             "password": self._password,
         }
         async with self._session.post(
-            f"{base}/SelfAsserted?{query}", data=form, headers=post_headers, timeout=_TIMEOUT
+            f"{base}/SelfAsserted?{query}",
+            data=form,
+            headers=post_headers,
+            allow_redirects=False,  # a 307/308 would resend the password
+            timeout=_TIMEOUT,
         ) as resp:
             text = await resp.text()
             if resp.status != 200:
